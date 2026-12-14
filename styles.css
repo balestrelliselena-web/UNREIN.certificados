@@ -1,0 +1,150 @@
+@font-face {
+  font-family: Alexandria;
+  src: url("./assets/alexandria.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f3f0eb; font-family: Alexandria, sans-serif; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; padding: 0; border: 0; background: none; }
+img { display: block; }
+[hidden] { display: none !important; }
+#app { width: min(100%, 390px); margin-inline: auto; }
+.screen {
+  height: var(--screen-height);
+  overflow: hidden;
+  isolation: isolate;
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #2cab31;
+  outline-offset: 3px;
+}
+a.hit-area {
+  position: absolute;
+  display: block;
+  inset: 0;
+  transform: none;
+  pointer-events: none;
+  break-inside: avoid;
+}
+.hit-area > .link-target {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 8px;
+}
+.hit-area:focus-visible { outline: none; }
+.hit-area:focus-visible > .link-target {
+  outline: 3px solid #2cab31;
+  outline-offset: 3px;
+}
+.intro-arrow { width: 0; }
+.intro-arrow > div { pointer-events: auto; }
+.intro-arrow > .link-target {
+  position: absolute;
+  top: -4px;
+  left: -23px;
+  width: 46px;
+  height: 64px;
+}
+.intro-arrow:focus-visible { outline: none; }
+.intro-arrow:focus-visible > .link-target { outline: 3px solid #f3f0eb; }
+.intro-arrow.waiting { visibility: hidden; }
+.intro-arrow.pop > div { animation: arrow-pop 440ms cubic-bezier(.22,.8,.32,1) both; }
+@keyframes arrow-pop {
+  0% { opacity: 0; transform: scale(.45); }
+  65% { opacity: 1; transform: scale(1.17); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.typewriter .word { white-space: nowrap; }
+.typewriter .pending { visibility: hidden; }
+#company-list {
+  position: absolute;
+  z-index: 1;
+  top: 299px;
+  left: calc(50% + .5px);
+  transform: translateX(-50%);
+  width: 285px;
+  display: grid;
+  gap: 8px;
+}
+#company-list a {
+  display: flex;
+  align-items: center;
+  height: 37px;
+  padding-inline: 27px;
+  border-radius: 47px;
+  background: #181f3980;
+  color: #f3f0eb;
+  font-size: 16px;
+}
+#company-toggle[aria-expanded="true"] img { transform: rotate(180deg); }
+
+#sancor [data-node-id="4002:72"] { height: 728px; }
+
+/* Extend the backgrounds on wide screens while keeping each Figma frame centered. */
+@media (min-width: 800px) {
+  body:has(#inicio:not([hidden])) {
+    background: linear-gradient(to bottom, #2cab31, #181f39);
+  }
+  body:has(.screen:not(#inicio, [hidden])) {
+    background: #181f39;
+  }
+  .screen:not(#inicio)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 169px;
+    transform: translateX(-50%);
+    background-color: inherit;
+  }
+
+  .screen#companias::before { height: 100%; }
+
+  .screen {
+    overflow: visible;
+    clip-path: inset(0 -100vmax);
+  }
+  body { overflow-x: clip; }
+  #inicio { background: transparent; }
+
+  /* Use the original rectangle for the transition across the whole viewport. */
+  .screen > :is(.layer-49, .layer-81, .layer-119, .layer-139, .layer-174) {
+    height: auto;
+    bottom: 0;
+  }
+
+  .screen > [data-name^="REDPAS"], #companias > .layer-28 {
+    top: auto;
+    bottom: 0;
+    height: 25vw;
+    background: url("./assets/conexiones-companias.webp") center bottom / 100% auto no-repeat;
+    filter: none;
+    opacity: 1;
+    pointer-events: none;
+  }
+  #companias > .layer-28 { display: block; }
+  #inicio > [data-name^="REDPAS"] {
+    background-image: url("./assets/conexiones-inicio.webp");
+  }
+  .screen > [data-name^="REDPAS"] > img, #companias > .layer-28 > div { display: none; }
+
+  .screen > :is(.layer-35, .layer-51, .layer-49, .layer-81, .layer-119, .layer-139, .layer-174, [data-name^="REDPAS"]),
+  #companias > .layer-28 {
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+}
+
+.emergency-title {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.brand-logo { object-fit: contain; }
